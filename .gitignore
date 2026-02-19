@@ -1,0 +1,15 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+
+# Variables de entorno (nunca subir al repo)
+.env
+
+# Prisma generated
+backend/src/generated/
+
+# Misc
+*.js.map
+.DS_Store

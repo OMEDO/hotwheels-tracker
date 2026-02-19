@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model HotWheel {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  serie     String
+  anio      Int
+  color     String
+  precio    Float
+  estado    Estado   @default(TENGO)
+  imagen    String?
+  notas     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Estado {
+  TENGO
+  BUSCANDO
+  VENDIDO
+}

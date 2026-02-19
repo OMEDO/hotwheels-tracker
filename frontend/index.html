@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hot Wheels Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🚗</span>
+        <h1>Hot Wheels <span>Tracker</span></h1>
+      </div>
+      <button class="btn btn-primary" id="btn-add">+ Agregar</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Stats -->
+    <section class="stats" id="stats">
+      <div class="stat-card">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-card tengo">
+        <span class="stat-number" id="stat-tengo">0</span>
+        <span class="stat-label">Tengo</span>
+      </div>
+      <div class="stat-card buscando">
+        <span class="stat-number" id="stat-buscando">0</span>
+        <span class="stat-label">Buscando</span>
+      </div>
+      <div class="stat-card vendido">
+        <span class="stat-number" id="stat-vendido">0</span>
+        <span class="stat-label">Vendidos</span>
+      </div>
+      <div class="stat-card valor">
+        <span class="stat-number" id="stat-valor">$0</span>
+        <span class="stat-label">Valor invertido</span>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="search"
+          class="search-input"
+          placeholder="Buscar por nombre o serie..."
+        />
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-estado="">Todos</button>
+        <button class="filter-btn" data-estado="TENGO">Tengo</button>
+        <button class="filter-btn" data-estado="BUSCANDO">Buscando</button>
+        <button class="filter-btn" data-estado="VENDIDO">Vendido</button>
+      </div>
+    </section>
+
+    <!-- Grid -->
+    <section class="grid" id="cards-grid">
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon">🏎️</span>
+        <p>No hay Hot Wheels aún. ¡Agrega el primero!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Agregar Hot Wheel</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="form" class="form" novalidate>
+        <input type="hidden" id="field-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-nombre">Nombre *</label>
+            <input type="text" id="field-nombre" placeholder="ej. Camaro SS" required />
+          </div>
+          <div class="form-group">
+            <label for="field-serie">Serie *</label>
+            <input type="text" id="field-serie" placeholder="ej. Muscle Mania" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-anio">Año *</label>
+            <input type="number" id="field-anio" placeholder="ej. 2024" min="1968" max="2100" required />
+          </div>
+          <div class="form-group">
+            <label for="field-color">Color *</label>
+            <input type="text" id="field-color" placeholder="ej. Rojo llamas" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-precio">Precio pagado ($) *</label>
+            <input type="number" id="field-precio" placeholder="ej. 25.50" step="0.01" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="field-estado">Estado *</label>
+            <select id="field-estado" required>
+              <option value="TENGO">Tengo</option>
+              <option value="BUSCANDO">Buscando</option>
+              <option value="VENDIDO">Vendido</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="field-imagen">URL de imagen (opcional)</label>
+          <input type="url" id="field-imagen" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="field-notas">Notas (opcional)</label>
+          <textarea id="field-notas" rows="2" placeholder="Edición especial, variante, etc."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirm -->
+  <div class="modal-overlay" id="confirm-modal" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Eliminar</h2>
+        <button class="modal-close" id="confirm-close">&times;</button>
+      </div>
+      <p class="confirm-text">¿Seguro que quieres eliminar este Hot Wheel?</p>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="confirm-cancel">Cancelar</button>
+        <button class="btn btn-danger" id="confirm-ok">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
