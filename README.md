@@ -195,6 +195,26 @@ Base URL: `http://localhost:3000/api`
 
 ---
 
+## Setup rápido con IA
+
+Si usas un asistente de IA con acceso a terminal (Claude Code, Cursor, Copilot Workspace, etc.), puedes pedirle que levante el proyecto por ti. Solo asegúrate de cumplir estos **requisitos previos manuales**:
+
+1. Tener **Docker** instalado y corriendo
+2. Tener **Node.js v18+** instalado
+3. Crear el archivo `.env` copiando la plantilla:
+   ```bash
+   cp .env.example .env
+   cp .env backend/.env
+   ```
+
+Luego abre la carpeta del proyecto con tu IA y pídele:
+
+> *"Levanta este proyecto siguiendo el README: inicia la base de datos con Docker, instala dependencias, corre las migraciones de Prisma y arranca el backend."*
+
+La IA puede ejecutar todos los pasos restantes de forma autónoma.
+
+---
+
 ## Comandos útiles
 
 ```bash
